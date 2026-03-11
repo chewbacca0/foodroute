@@ -1,0 +1,183 @@
+@model FoodRoute.Models.RouteResult
+@{
+    ViewData["Title"] = "Yemek Rotanız";
+    Layout = "_Layout";
+    var googleMapsUrl = ViewBag.GoogleMapsUrl as string ?? "#";
+}
+
+<section class="result-page">
+    <div class="result-container">
+        <div class="step-indicator">
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span class="step-label">Tercihler</span>
+            </div>
+            <div class="step-line active"></div>
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span class="step-label">Seçim</span>
+            </div>
+            <div class="step-line active"></div>
+            <div class="step active">
+                <span class="step-number">3</span>
+                <span class="step-label">Rota</span>
+            </div>
+        </div>
+
+        <div class="result-header">
+            <h1 class="result-title">
+                <span class="title-icon">🗺️</span>
+                Yemek Rotanız Hazır!
+            </h1>
+            <div class="result-stats">
+                <div class="stat">
+                    <span class="stat-icon">📍</span>
+                    <span class="stat-value">@Model.City</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">📅</span>
+                    <span class="stat-value">@Model.Days.Count Gün</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">🍽️</span>
+                    <span class="stat-value">@Model.TotalRestaurants Mekan</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="route-content">
+            <div class="itinerary-panel">
+                @foreach (var day in Model.Days)
+                {
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-badge">@day.DayLabel</span>
+                            <a href="@Url.Action("OpenGoogleMaps", "Route", new { dayNumber = day.DayNumber, travelMode = "walking" })" 
+                               target="_blank" class="day-map-btn" title="Bu günün rotasını Google Maps'te aç">
+                                🗺️ Rotayı Aç
+                            </a>
+                        </div>
+                        <div class="meals-list">
+                            @foreach (var meal in day.Meals)
+                            {
+                                <div class="meal-item">
+                                    <div class="meal-type">@meal.MealType</div>
+                                    <div class="meal-content">
+                                        <img src="@meal.FoodItem.ImageUrl" alt="@meal.FoodItem.Name" class="meal-image"
+                                             onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100'">
+                                        <div class="meal-info">
+                                            <h4 class="meal-name">@meal.FoodItem.Name</h4>
+                                            <p class="meal-restaurant">@meal.Restaurant.Name</p>
+                                            <p class="meal-address">📍 @meal.Restaurant.Address</p>
+                                        </div>
+                                        <a href="@meal.Restaurant.LocationUrl" target="_blank" class="map-link" title="Haritada Göster">
+                                            🗺️
+                                        </a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="map-panel">
+                <div class="map-container" id="map">
+                    @{
+                        var allMeals = Model.Days.SelectMany(d => d.Meals).ToList();
+                        var uniqueRestaurants = allMeals.Select(m => m.Restaurant).DistinctBy(r => r.Id).ToList();
+                    }
+                    <div class="map-demo">
+                        <div class="map-header">
+                            <span>📍 @Model.City Yemek Rotası</span>
+                        </div>
+                        <div class="map-pins">
+                            @for (int i = 0; i < uniqueRestaurants.Count; i++)
+                            {
+                                var restaurant = uniqueRestaurants[i];
+                                <div class="map-pin" style="animation-delay: @(i * 0.2)s">
+                                    <span class="pin-number">@(i + 1)</span>
+                                    <span class="pin-name">@restaurant.Name</span>
+                                </div>
+                            }
+                        </div>
+                        <div class="map-actions">
+                            <a href="@googleMapsUrl" target="_blank" class="open-maps-btn">
+                                🚶 Yürüyerek Git →
+                            </a>
+                            <a href="@Url.Action("OpenGoogleMaps", "Route", new { travelMode = "driving" })" 
+                               target="_blank" class="open-maps-btn driving">
+                                🚗 Arabayla Git →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-legend">
+                    <h4>Rotadaki Mekanlar</h4>
+                    <ul class="legend-list">
+                        @foreach (var restaurant in uniqueRestaurants)
+                        {
+                            <li>
+                                <span class="legend-marker">📍</span>
+                                <span>@restaurant.Name</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="@Url.Action("Index", "Home")" class="secondary-button">
+                <span>← Yeni Rota Oluştur</span>
+            </a>
+            <a href="@googleMapsUrl" target="_blank" class="primary-button maps-button">
+                <span>🗺️ Tüm Rotayı Google Maps'te Aç</span>
+            </a>
+            <button class="secondary-button" onclick="window.print()">
+                <span>🖨️ Yazdır</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .day-map-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        .day-map-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+        .map-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .open-maps-btn {
+            flex: 1;
+            text-align: center;
+        }
+        .open-maps-btn.driving {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .maps-button {
+            background: linear-gradient(135deg, #34a853 0%, #1e7e34 100%) !important;
+        }
+        .maps-button:hover {
+            box-shadow: 0 4px 15px rgba(52, 168, 83, 0.4);
+        }
+    </style>
+}

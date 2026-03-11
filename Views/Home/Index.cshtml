@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Food Route - Yemek Rotası Oluştur";
+    Layout = "_Layout";
+}
+
+<section class="landing-hero">
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+    
+    <div class="hero-content">
+        <div class="logo-container">
+            <span class="logo-icon">🍽️</span>
+            <h1 class="logo-text">Food<span>Route</span></h1>
+        </div>
+        
+        <p class="hero-subtitle">
+            Tinder usulü yemek keşfi yapın, <br>
+            size özel gurme rotanızı oluşturun
+        </p>
+        
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">👆</span>
+                <span>Kaydır & Beğen</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🗺️</span>
+                <span>Akıllı Rota</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📍</span>
+                <span>Harita Entegrasyonu</span>
+            </div>
+        </div>
+        
+        <a href="@Url.Action("Preferences", "Wizard")" class="cta-button">
+            <span class="button-text">Haydi Yemek Rotası Oluşturalım</span>
+            <span class="button-icon">→</span>
+        </a>
+        
+        <div class="city-badges">
+            <span class="badge">İstanbul</span>
+            <span class="badge">Ankara</span>
+            <span class="badge">İzmir</span>
+            <span class="badge">Antalya</span>
+        </div>
+    </div>
+</section>

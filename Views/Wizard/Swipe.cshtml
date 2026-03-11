@@ -1,0 +1,110 @@
+@model List<FoodRoute.Models.FoodItem>
+@{
+    ViewData["Title"] = "Yemekleri Keşfet";
+    Layout = "_Layout";
+    var likedCount = (int)(ViewBag.LikedCount ?? 0);
+    var city = ViewBag.City as string ?? "";
+}
+
+<section class="swipe-page">
+    <div class="swipe-container">
+        <div class="step-indicator">
+            <div class="step completed">
+                <span class="step-number">✓</span>
+                <span class="step-label">Tercihler</span>
+            </div>
+            <div class="step-line active"></div>
+            <div class="step active">
+                <span class="step-number">2</span>
+                <span class="step-label">Seçim</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-label">Rota</span>
+            </div>
+        </div>
+
+        <div class="swipe-header">
+            <div class="location-badge">
+                <span>📍</span>
+                <span>@city</span>
+            </div>
+            <div class="liked-counter" id="liked-counter">
+                <span class="heart-icon">❤️</span>
+                <span class="counter-value" id="counter-value">@likedCount</span>
+                <span>beğeni</span>
+            </div>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="card-stack" id="card-stack">
+                @foreach (var item in Model.Take(10).Reverse())
+                {
+                    <div class="swipe-card" data-food-id="@item.Id">
+                        <div class="card-image-container">
+                            <img src="@item.ImageUrl" alt="@item.Name" class="card-image" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'">
+                            <div class="card-gradient"></div>
+                            <div class="swipe-indicator like-indicator">
+                                <span>❤️ BEĞENDİM</span>
+                            </div>
+                            <div class="swipe-indicator nope-indicator">
+                                <span>❌ PAS</span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <h3 class="food-name">@item.Name</h3>
+                            <div class="restaurant-info">
+                                <span class="restaurant-icon">🍽️</span>
+                                <span class="restaurant-name">@item.Restaurant.Name</span>
+                            </div>
+                            <div class="food-tags">
+                                @foreach (var tag in item.Tags.Split(',', StringSplitOptions.RemoveEmptyEntries).Take(3))
+                                {
+                                    <span class="tag">@tag</span>
+                                }
+                            </div>
+                            <div class="restaurant-address">
+                                <span>📍</span>
+                                <span>@item.Restaurant.Address</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="swipe-buttons">
+                <button class="swipe-btn nope-btn" id="nope-btn" title="Pas Geç">
+                    <span>✕</span>
+                </button>
+                <button class="swipe-btn like-btn" id="like-btn" title="Beğen">
+                    <span>❤️</span>
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="no-cards-message">
+                <div class="message-icon">🎉</div>
+                <h3>Tüm yemekleri gördünüz!</h3>
+                <p>Seçimlerinize göre rotanızı oluşturun.</p>
+            </div>
+        }
+
+        <div class="action-buttons">
+            <a href="@Url.Action("Preferences", "Wizard")" class="secondary-button">
+                <span>← Geri Dön</span>
+            </a>
+            <a href="@Url.Action("Generate", "Route")" class="primary-button" id="generate-route-btn">
+                <span>Rotayı Oluştur</span>
+                <span class="button-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/swipe.js"></script>
+}

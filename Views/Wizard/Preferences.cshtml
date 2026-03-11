@@ -1,0 +1,123 @@
+@model FoodRoute.Models.UserPreferences
+@{
+    ViewData["Title"] = "Tercihlerinizi Belirleyin";
+    Layout = "_Layout";
+}
+
+<section class="preferences-page">
+    <div class="preferences-container">
+        <div class="step-indicator">
+            <div class="step active">
+                <span class="step-number">1</span>
+                <span class="step-label">Tercihler</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <span class="step-label">Seçim</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-label">Rota</span>
+            </div>
+        </div>
+
+        <div class="preferences-card">
+            <h2 class="card-title">
+                <span class="title-icon">⚙️</span>
+                Tercihlerinizi Belirleyin
+            </h2>
+            <p class="card-subtitle">Size özel yemek rotası için tercihlerinizi paylaşın</p>
+
+            <form asp-action="Preferences" method="post" class="preferences-form">
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="label-icon">📅</span>
+                        Kaç Günlük Rota?
+                    </label>
+                    <div class="days-selector">
+                        @for (int i = 1; i <= 7; i++)
+                        {
+                            <input type="radio" name="Days" id="day-@i" value="@i" @(i == 1 ? "checked" : "")>
+                            <label for="day-@i" class="day-option">@i</label>
+                        }
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="city-select">
+                        <span class="label-icon">🏙️</span>
+                        Şehir Seçin
+                    </label>
+                    <select asp-for="City" id="city-select" class="form-select">
+                        <option value="">-- Şehir Seçin --</option>
+                        <option value="İstanbul">İstanbul</option>
+                        <option value="Ankara">Ankara</option>
+                        <option value="İzmir">İzmir</option>
+                        <option value="Antalya">Antalya</option>
+                    </select>
+                    <span asp-validation-for="City" class="validation-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="label-icon">🍴</span>
+                        Kategoriler
+                    </label>
+                    <div class="categories-grid">
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Vegan">
+                            <span class="checkbox-custom">🥗 Vegan</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Vegetarian">
+                            <span class="checkbox-custom">🥬 Vejetaryen</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="FineDining">
+                            <span class="checkbox-custom">🍷 Fine Dining</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Breakfast">
+                            <span class="checkbox-custom">🍳 Kahvaltı</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Dinner">
+                            <span class="checkbox-custom">🌙 Akşam Yemeği</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Luxury">
+                            <span class="checkbox-custom">💎 Lüks</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="StreetFood">
+                            <span class="checkbox-custom">🌯 Sokak Lezzetleri</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Dessert">
+                            <span class="checkbox-custom">🍰 Tatlı</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Coffee">
+                            <span class="checkbox-custom">☕ Kahve</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Seafood">
+                            <span class="checkbox-custom">🦐 Deniz Ürünleri</span>
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="Categories" value="Traditional">
+                            <span class="checkbox-custom">🏺 Geleneksel</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    <span>Yemekleri Keşfet</span>
+                    <span class="button-arrow">→</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
